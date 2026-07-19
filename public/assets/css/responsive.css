@@ -1,0 +1,523 @@
+/* =====================================================
+   RESPONSIVE.CSS — Mobile Responsive Global
+   Sistem Monitoring Calistung
+   Target: Android 320px – 480px, Tablet 768px
+   ===================================================== */
+
+/* ====================================================
+   HAMBURGER BUTTON — universal semua panel
+   ==================================================== */
+.hamburger-btn {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 1.25rem;
+    color: #475569;
+    transition: all 0.2s ease;
+    z-index: 200;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    flex-shrink: 0;
+    line-height: 1;
+    padding: 0;
+}
+.hamburger-btn:hover,
+.hamburger-btn:focus {
+    background: #f1f5f9;
+    color: #1e293b;
+    outline: none;
+}
+
+/* ====================================================
+   SIDEBAR OVERLAY / BACKDROP — universal semua panel
+   ==================================================== */
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    z-index: 1039;
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+}
+.sidebar-overlay.active {
+    display: block;
+}
+
+/* ====================================================
+   SIDEBAR CLOSE BUTTON — di dalam sidebar
+   ==================================================== */
+.sidebar-close-btn {
+    display: none;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 30px;
+    height: 30px;
+    background: rgba(255,255,255,0.15);
+    border: 1.5px solid rgba(255,255,255,0.25);
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 1.1rem;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    z-index: 1060;
+    transition: background 0.2s ease;
+    flex-shrink: 0;
+    line-height: 1;
+    padding: 0;
+}
+.sidebar-close-btn:hover {
+    background: rgba(255,255,255,0.3);
+}
+
+/* ====================================================
+   BREAKPOINT: TABLET & MOBILE (≤ 991px)
+   ==================================================== */
+@media (max-width: 991px) {
+
+    /* ─── Hamburger visible ─── */
+    .hamburger-btn {
+        display: flex !important;
+    }
+
+    /* ─── Close button visible ─── */
+    .sidebar-close-btn {
+        display: flex !important;
+    }
+
+    /* ════════════════════════════════════
+       TEACHER (Bootstrap) SIDEBAR
+       ════════════════════════════════════ */
+    .sidebar {
+        position: fixed !important;
+        left: -300px !important;
+        top: 0 !important;
+        height: 100vh !important;
+        width: 280px !important;
+        z-index: 1050 !important;
+        transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        overflow-y: auto !important;
+    }
+    .sidebar.mobile-open {
+        left: 0 !important;
+        box-shadow: 8px 0 40px rgba(0,0,0,0.18) !important;
+    }
+
+    /* Teacher main content — full width */
+    .main-content {
+        max-width: 100% !important;
+        padding: 20px 16px !important;
+        margin-left: 0 !important;
+    }
+
+    /* Dashboard layout — column direction */
+    .dashboard-layout {
+        flex-direction: column !important;
+    }
+
+    /* ════════════════════════════════════
+       ADMIN & PARENT SIDEBAR (Tailwind)
+       ════════════════════════════════════ */
+    #adminSidebar,
+    #parentSidebar {
+        transform: translateX(-100%) !important;
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        z-index: 1050 !important;
+    }
+    #adminSidebar.mobile-open,
+    #parentSidebar.mobile-open {
+        transform: translateX(0) !important;
+        box-shadow: 8px 0 40px rgba(0,0,0,0.18) !important;
+    }
+
+    /* Admin & Parent main content — no left margin */
+    #adminMain,
+    #parentMain {
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+
+    /* ════════════════════════════════════
+       HEADER / TOP BAR
+       ════════════════════════════════════ */
+    .content-header {
+        flex-direction: row !important;
+        align-items: center !important;
+        gap: 12px !important;
+        margin-bottom: 20px !important;
+    }
+
+    .page-title {
+        font-size: 1.5rem !important;
+    }
+
+    .welcome-subtitle {
+        font-size: 0.85rem !important;
+    }
+
+    /* ════════════════════════════════════
+       TABLES — horizontal scroll
+       ════════════════════════════════════ */
+    .table-responsive,
+    .overflow-x-auto,
+    .table-custom-container {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        width: 100% !important;
+    }
+
+    /* Ensure table doesn't shrink too much */
+    .table-responsive table,
+    .overflow-x-auto table,
+    .table-custom-container table,
+    table.table-custom {
+        min-width: 600px !important;
+    }
+
+    /* ════════════════════════════════════
+       BOOTSTRAP GRID — collapse to 1 col
+       ════════════════════════════════════ */
+    .row > [class*="col-md"],
+    .row > [class*="col-lg"],
+    .row > [class*="col-xl"] {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    /* Kecuali 2 kolom yang sengaja dibuat kecil */
+    .row > .col-md-3,
+    .row > .col-md-4,
+    .row > .col-lg-3,
+    .row > .col-lg-4 {
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+
+    /* Filter group — kolom di mobile */
+    .filter-dropdown-group {
+        flex-direction: column !important;
+        gap: 8px !important;
+    }
+    .custom-select {
+        width: 100% !important;
+    }
+
+    /* Section card header — stack jika perlu */
+    .section-card-header {
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+    }
+
+    /* Charts row — stack vertikal */
+    .charts-row {
+        flex-direction: column !important;
+    }
+    .chart-card-main,
+    .chart-card-side {
+        flex: 1 1 100% !important;
+        min-width: 0 !important;
+    }
+
+    /* ════════════════════════════════════
+       SUMMARY / INDICATOR GRID
+       ════════════════════════════════════ */
+    .indicator-grid {
+        grid-template-columns: 1fr 1fr !important;
+    }
+    .month-summary-grid {
+        grid-template-columns: 1fr 1fr !important;
+    }
+
+    /* ════════════════════════════════════
+       MODAL — safe width
+       ════════════════════════════════════ */
+    .modal-dialog {
+        margin: 10px auto !important;
+        max-width: calc(100vw - 20px) !important;
+    }
+    .modal-body {
+        max-height: 70vh !important;
+        overflow-y: auto !important;
+    }
+
+    /* ════════════════════════════════════
+       GAMBAR — responsive
+       ════════════════════════════════════ */
+    img:not([style*="width"]):not(.avatar-img):not([class*="avatar"]):not([class*="logo"]) {
+        max-width: 100% !important;
+        height: auto !important;
+    }
+
+    /* ════════════════════════════════════
+       ATTENDANCE STATS ROW — 2x2 di mobile
+       ════════════════════════════════════ */
+    .attendance-stats-row {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 10px !important;
+    }
+
+    /* Class tabs — wrap dan scroll */
+    .class-tabs {
+        flex-wrap: wrap !important;
+        gap: 6px !important;
+    }
+    .class-tab-btn {
+        padding: 8px 14px !important;
+        font-size: 0.82rem !important;
+    }
+
+    /* ════════════════════════════════════
+       CARD INFO GURU (kelas diampu)
+       ════════════════════════════════════ */
+    .teacher-info-card {
+        min-width: 0 !important;
+        max-width: 100% !important;
+        width: 100% !important;
+    }
+
+    /* ════════════════════════════════════
+       TAILWIND CSS GRID OVERRIDES
+       ════════════════════════════════════ */
+    .grid-cols-3,
+    .grid-cols-4,
+    .grid-cols-5,
+    .grid-cols-12 {
+        grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+        gap: 16px !important;
+    }
+    
+    .col-span-3,
+    .col-span-4,
+    .col-span-5,
+    .col-span-6,
+    .col-span-7,
+    .col-span-8,
+    .col-span-9,
+    .col-span-12 {
+        grid-column: span 1 / span 1 !important;
+    }
+}
+
+/* ====================================================
+   BREAKPOINT: MOBILE KECIL (≤ 575px)
+   ==================================================== */
+@media (max-width: 575px) {
+
+    /* Kurangi padding main content */
+    .main-content {
+        padding: 16px 12px !important;
+    }
+
+    /* Section cards */
+    .section-card {
+        padding: 16px !important;
+    }
+    .summary-card {
+        padding: 16px !important;
+    }
+
+    /* Page title lebih kecil */
+    .page-title {
+        font-size: 1.25rem !important;
+    }
+
+    /* Semua kolom jadi 1 */
+    .row > .col-md-3,
+    .row > .col-md-4,
+    .row > .col-lg-3,
+    .row > .col-lg-4,
+    .row > .col-6 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    /* Bootstrap col-6 kecuali tombol aksi */
+    .btn-group .col-6 {
+        flex: 0 0 50% !important;
+        max-width: 50% !important;
+    }
+
+    /* Indicator grid — 1 kolom */
+    .indicator-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* Attendance stats — 2 kolom */
+    .attendance-stats-row {
+        grid-template-columns: 1fr 1fr !important;
+    }
+
+    /* Info card kelas guru — hide min-width */
+    [style*="min-width: 320px"] {
+        min-width: 0 !important;
+        max-width: 100% !important;
+        width: 100% !important;
+    }
+    [style*="min-width:320px"] {
+        min-width: 0 !important;
+        max-width: 100% !important;
+        width: 100% !important;
+    }
+
+    /* User dropdown compact */
+    .user-profile-dropdown {
+        padding: 5px 10px !important;
+    }
+
+    /* Font ukuran form */
+    .form-control,
+    .form-select {
+        font-size: 0.9rem !important;
+    }
+}
+
+/* ====================================================
+   BREAKPOINT: TABLET (769px – 991px)
+   ==================================================== */
+@media (min-width: 769px) and (max-width: 991px) {
+    .main-content {
+        padding: 24px 20px !important;
+    }
+
+    .indicator-grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+    }
+}
+
+/* ====================================================
+   DESKTOP (≥ 992px) — JANGAN UBAH APAPUN
+   ==================================================== */
+@media (min-width: 992px) {
+    .sidebar-close-btn {
+        display: none !important;
+    }
+    .sidebar-overlay {
+        display: none !important;
+    }
+
+    /* Desktop Collapse / Toggle Sidebar style for Admin & Parent */
+    #adminSidebar.collapsed-desktop,
+    #parentSidebar.collapsed-desktop {
+        transform: translateX(-100%) !important;
+    }
+    
+    #adminMain.collapsed-desktop,
+    #parentMain.collapsed-desktop {
+        margin-left: 0 !important;
+    }
+
+    #adminMain,
+    #parentMain {
+        transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    }
+}
+
+/* ====================================================
+   ADDITIONAL RESPONSIVE TWEAKS — Tailwind Modals & Forms
+   ==================================================== */
+@media (max-width: 991px) {
+    /* Safe width and height for custom Tailwind modals when shown */
+    .fixed.inset-0.flex,
+    .fixed.inset-0.grid,
+    [id*="Modal"].fixed.inset-0:not(.hidden) {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 12px !important;
+    }
+    
+    .fixed.inset-0.flex > div,
+    .fixed.inset-0.grid > div,
+    [id*="Modal"].fixed.inset-0:not(.hidden) > div {
+        max-height: 85vh !important;
+        overflow-y: auto !important;
+        width: 100% !important;
+        max-width: 480px !important;
+        margin: auto !important;
+        border-radius: 1.5rem !important;
+    }
+
+    /* Form input full width on mobile */
+    input, select, textarea {
+        max-width: 100% !important;
+    }
+
+    /* Prevent buttons from overflowing their containers */
+    button, .btn, a.btn {
+        white-space: normal !important;
+        word-wrap: break-word !important;
+    }
+
+    /* Custom scroll for long list containers */
+    .max-h-\[70vh\], .max-h-\[400px\], [class*="max-h-"] {
+        max-height: 50vh !important;
+        overflow-y: auto !important;
+    }
+
+    /* Adjust margins and paddings globally for small screens */
+    .p-8, .p-6, .p-5 {
+        padding: 1rem !important;
+    }
+    .m-8, .m-6, .m-5 {
+        margin: 1rem !important;
+    }
+    .gap-6 {
+        gap: 1rem !important;
+    }
+}
+
+/* ====================================================
+   COLLAPSED SIDEBAR RULES FOR ADMIN & PARENT
+   ==================================================== */
+#adminSidebar.collapsed,
+#parentSidebar.collapsed {
+    width: 80px !important;
+}
+#adminSidebar.collapsed .sidebar-brand-text,
+#parentSidebar.collapsed .sidebar-brand-text {
+    display: none !important;
+}
+#adminSidebar.collapsed nav a span,
+#parentSidebar.collapsed nav a span {
+    display: none !important;
+}
+#adminSidebar.collapsed .sidebar-brand-wrapper,
+#parentSidebar.collapsed .sidebar-brand-wrapper {
+    padding: 30px 10px 40px !important;
+}
+#adminSidebar.collapsed nav a,
+#parentSidebar.collapsed nav a {
+    justify-content: center !important;
+    padding: 12px !important;
+}
+#adminSidebar.collapsed nav p,
+#parentSidebar.collapsed nav p {
+    display: none !important;
+}
+#adminSidebar.collapsed div.p-4.border-t,
+#parentSidebar.collapsed div.p-4.border-t {
+    padding: 12px !important;
+}
+#adminSidebar.collapsed div.p-4.border-t a span,
+#parentSidebar.collapsed div.p-4.border-t a span {
+    display: none !important;
+}
+#adminSidebar.collapsed div.p-4.border-t a,
+#parentSidebar.collapsed div.p-4.border-t a {
+    justify-content: center !important;
+    padding: 12px !important;
+}
+#adminSidebar.collapsed .bg-indigo-50,
+#parentSidebar.collapsed .bg-indigo-50 {
+    display: none !important;
+}
+
+
